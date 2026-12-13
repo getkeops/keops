@@ -7,10 +7,19 @@ from pykeops.torch import LazyTensor
 # Import clustering functions from KeOps
 from pykeops.torch.cluster import (
     grid_cluster,
+    cluster_ranges,
     cluster_ranges_centroids,
     sort_clusters,
     from_matrix,
 )
+
+
+def test_cluster_ranges_large_offsets():
+    labels = torch.empty(0, dtype=torch.int64)
+    counts = torch.tensor([2**24, 0, 1], dtype=torch.int64)
+    expected = torch.tensor([[0, 2**24], [2**24, 2**24], [2**24, 2**24 + 1]])
+
+    torch.testing.assert_close(cluster_ranges(labels, counts), expected)
 
 
 def test_block_sparse_reduction():
